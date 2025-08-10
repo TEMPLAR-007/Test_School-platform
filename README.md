@@ -4,13 +4,13 @@ A digital competency assessment system with 3-step progressive evaluation and ro
 
 ## Live Demo
 
-[https://your-app.vercel.app](https://your-app.vercel.app)
+[https://test-school-platform.vercel.app](https://test-school-platform.vercel.app)
 
 ## Test Accounts
 ```
-Admin:      admin@testschool.com      / testpass1234
-Student:    student@testschool.com    / testpass1234  
-Supervisor: supervisor@testschool.com / testpass1234
+Admin:      admin@testschool.local      / testpass1234
+Student:    student@testschool.local    / testpass1234  
+Supervisor: supervisor@testschool.local / testpass1234
 ```
 
 ## Features
