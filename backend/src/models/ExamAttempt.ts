@@ -12,7 +12,7 @@ export interface ExamAttemptDocument extends Document {
     }>;
     totalQuestions: number;
     correctCount: number;
-    scorePercent: number; // computed on submit
+    scorePercent: number;
     certifiedLevelAtThisStep?: Level | null;
     canProceed: boolean;
     startedAt: Date;

@@ -177,6 +177,8 @@ export const adminApi = api.injectEndpoints({
                 limit: number;
                 total: number;
                 totalPages: number;
+                hasNext: boolean;
+                hasPrev: boolean;
             };
         }, { page?: number; limit?: number }>({
             query: (params) => ({

@@ -21,7 +21,7 @@ export async function register(req: Request, res: Response) {
     const passwordHash = await hashPassword(password);
     const user = await User.create({ email, passwordHash, role: role ?? "Student" });
 
-    // send verification OTP
+
     const code = generateOtpCode();
     const expiresAt = new Date(Date.now() + env.OTP_TTL_MIN * 60 * 1000);
     await OtpToken.create({ userId: user._id, code, expiresAt, purpose: "EMAIL_VERIFY", otpVersion: user.otpVersion });
@@ -39,9 +39,9 @@ export async function login(req: Request, res: Response) {
 
     // Check if email is verified
     if (!user.isEmailVerified) {
-        return res.status(StatusCodes.FORBIDDEN).json({ 
+        return res.status(StatusCodes.FORBIDDEN).json({
             message: "Please verify your email before logging in. Check your inbox for the verification code.",
-            requiresVerification: true 
+            requiresVerification: true
         });
     }
 
@@ -89,7 +89,7 @@ export async function verifyOtp(req: Request, res: Response) {
 
     if (purpose === "EMAIL_VERIFY") {
         user.isEmailVerified = true;
-        user.otpVersion += 1; // revoke all prior tokens
+        user.otpVersion += 1;
         await user.save();
     }
     await OtpToken.deleteMany({ userId: user._id, purpose });

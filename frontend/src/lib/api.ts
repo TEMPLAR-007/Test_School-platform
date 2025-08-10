@@ -41,6 +41,6 @@ const axiosBaseQuery = (baseUrl: string): BaseQueryFn<AxiosQueryArg, unknown, Ax
 export const api = createApi({
     reducerPath: "api",
     baseQuery: axiosBaseQuery(import.meta.env.VITE_API_URL ?? "http://localhost:4000/api"),
-    tagTypes: ["Auth", "Exam", "Questions", "QuestionStats", "Users", "UserStats", "ExamStats", "Settings"],
+    tagTypes: ["Auth", "Exam", "Questions", "QuestionStats", "Users", "UserStats", "ExamStats", "Settings", "UserAttempts"],
     endpoints: () => ({}),
 });

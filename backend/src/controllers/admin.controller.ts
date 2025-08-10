@@ -6,7 +6,6 @@ import { ExamAttempt } from "../models/ExamAttempt";
 import { COMPETENCIES, LEVELS } from "../constants/levels";
 import mongoose from "mongoose";
 
-// Question Management
 export async function getQuestions(req: Request, res: Response) {
     try {
         const page = parseInt(req.query.page as string) || 1;
@@ -206,7 +205,6 @@ export async function deleteQuestion(req: Request, res: Response) {
     }
 }
 
-// Analytics and Statistics
 export async function getQuestionStats(req: Request, res: Response) {
     try {
         const totalQuestions = await Question.countDocuments();
@@ -268,7 +266,6 @@ export async function getQuestionStats(req: Request, res: Response) {
     }
 }
 
-// User Management
 export async function getUsers(req: Request, res: Response) {
     try {
         const page = parseInt(req.query.page as string) || 1;
@@ -343,7 +340,6 @@ export async function getUserStats(req: Request, res: Response) {
     }
 }
 
-// Exam Analytics
 export async function getExamStats(req: Request, res: Response) {
     try {
         const totalAttempts = await ExamAttempt.countDocuments();
@@ -395,7 +391,6 @@ export async function getExamStats(req: Request, res: Response) {
         });
     }
 }
-// Settings Management
 export async function getSettings(req: Request, res: Response) {
     try {
         const { key } = req.params;
@@ -454,7 +449,6 @@ export async function updateSettings(req: Request, res: Response) {
         });
     }
 }
-// User Attempts Management
 export async function getUserAttempts(req: Request, res: Response) {
     try {
         const page = parseInt(req.query.page as string) || 1;

@@ -2,7 +2,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 import { LEVELS, LEVELS as validLevels } from "../constants/levels";
 
 export interface QuestionDocument extends Document {
-    competency: string; // one of 22 competencies
+    competency: string;
     level: typeof LEVELS[number];
     text: string;
     options: { id: string; text: string }[];

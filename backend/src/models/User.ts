@@ -7,7 +7,7 @@ export interface UserDocument extends Document {
     passwordHash: string;
     role: UserRole;
     isEmailVerified: boolean;
-    otpVersion: number; // increment to invalidate outstanding OTPs
+    otpVersion: number;
     createdAt: Date;
     updatedAt: Date;
 }
